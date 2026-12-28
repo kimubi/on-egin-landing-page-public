@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ON EGIN · cocina con calma</title>
+<meta name="description" content="ON EGIN: tus recetas, tus versiones y tu cocina en un solo sitio. Busca, escala comensales, cocina paso a paso con temporizador y organiza tu semana.">
+<meta property="og:title" content="ON EGIN · cocina con calma">
+<meta property="og:description" content="Recetas con versiones, modo cocina con temporizador, listas de la compra e importación desde YouTube e Instagram.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="poster.jpg">
+<meta name="theme-color" content="#2f7baf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#2f7baf;
+  --marino:#12405e;
+  --claro:#97c0db;
+  --arena:#ccbf9d;
+  --coral:#da562f;
+  --verdoso:#b7bcaf;
+  --blanco:#fbf9f5;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--marino);background:var(--blanco);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance}
+h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.92;letter-spacing:-.035em}
+h2{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1;letter-spacing:-.025em}
+h3{font-size:1.6rem;line-height:1.1;letter-spacing:-.01em;margin-bottom:8px}
+
+header{background:var(--azul);color:#fff;padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.5rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .open{background:#fff;color:var(--marino);padding:9px 18px;border-radius:999px;font-weight:700}
+
+.btn{display:inline-block;padding:16px 30px;border-radius:999px;border:2px solid var(--marino);font-weight:700;font-size:1.2rem;text-decoration:none;background:var(--coral);color:#fff;box-shadow:0 5px 0 var(--marino);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--marino)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--marino)}
+
+.hero{background:var(--azul);color:#fff;padding:48px 0 220px}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:28px}
+.lead{max-width:480px;font-size:1.2rem}
+.btns{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.btns .more{font-weight:700;text-underline-offset:5px}
+
+.video{margin-top:-170px}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:3px solid var(--marino);border-radius:28px;box-shadow:0 12px 0 var(--marino)}
+.video p{margin-top:26px;text-align:right;font-weight:500}
+
+.features{padding:96px 0}
+.features > .wrap > p{font-size:1.2rem;margin:16px 0 40px;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{grid-column:span 2;border-radius:24px;padding:28px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;background:#fff}
+.tile.wide{grid-column:span 4}
+.tile.wide h3{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.c-arena{background:var(--arena)}
+.c-verdoso{background:var(--verdoso)}
+.c-claro{background:var(--claro)}
+.c-azul{background:var(--azul);color:#fff}
+.c-noche{background:var(--marino);color:#fff}
+
+.cook{background:var(--arena);padding:96px 0}
+.cook .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.cook p{font-size:1.2rem;margin:18px 0 26px}
+.cook ul{list-style:none}
+.cook li{border-top:2px solid var(--marino);padding:14px 0;font-weight:500;font-size:1.1rem}
+.phone{justify-self:center;width:100%;max-width:330px;background:var(--blanco);border:10px solid var(--marino);border-radius:44px;padding:26px 22px;transform:rotate(3deg);box-shadow:0 24px 0 -6px rgba(18,64,94,.3)}
+.phone .recipe{font-weight:700}
+.phone .step{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.1;margin:28px 0}
+.phone .timer{background:var(--marino);color:var(--claro);border-radius:20px;text-align:center;padding:16px;font-family:var(--display);font-weight:800;font-size:2.6rem;font-variant-numeric:tabular-nums}
+.phone .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.phone .nav span{text-align:center;padding:12px;border-radius:999px;border:2px solid var(--marino);font-weight:700}
+.phone .nav span:last-child{background:var(--azul);border-color:var(--azul);color:#fff}
+
+.cta{background:var(--marino);color:#fff;text-align:center;padding:110px 0}
+.cta p{font-size:1.2rem;margin:18px 0 34px}
+.cta .btn{border-color:var(--blanco);box-shadow:0 5px 0 var(--blanco)}
+.cta .btn:hover{box-shadow:0 3px 0 var(--blanco)}
+.cta .btn:active{box-shadow:none}
+
+footer{background:var(--marino);color:var(--claro);border-top:1px solid var(--azul);padding:28px 0;text-align:center}
+
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr 1fr}
+  .tile,.tile.wide{grid-column:span 1}
+  .tile.wide{grid-column:span 2}
+  .cook .wrap{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav a:not(.open){display:none}
+  .grid{grid-template-columns:1fr}
+  .tile,.tile.wide{grid-column:auto;min-height:160px}
+  .hero{padding-bottom:110px}
+  .video{margin-top:-70px;padding:0 12px}
+  .video video{border-radius:16px}
+  .video p{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">ON EGIN</a>
+    <nav aria-label="Principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#cocina">Modo cocina</a>
+      <a class="open" href="https://rec-app-speckit-v0-2.onrender.com/">Abrir app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Cocina con calma</h1>
+      <div class="hero-row">
+        <p class="lead">Tus recetas, tus versiones y tu semana en un solo sitio. Cocina paso a paso, con ingredientes y temporizadores justo cuando los necesitas.</p>
+        <div class="btns">
+          <a class="btn" href="https://rec-app-speckit-v0-2.onrender.com/">Abrir ON EGIN</a>
+          <a class="more" href="#funciones">Ver funciones</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap video">
+    <video controls playsinline preload="metadata" poster="poster.jpg">
+      <source src="onegin-acuarela.mp4" type="video/mp4">
+      Tu navegador no puede reproducir el vídeo.
+    </video>
+    <p>45 segundos pintados a acuarela</p>
+  </div>
+
+  <section id="funciones" class="features">
+    <div class="wrap">
+      <h2>Todo lo que cabe en tu cocina</h2>
+      <p>Desde encontrar la receta hasta apuntar la compra, sin cambiar de aplicación.</p>
+      <div class="grid">
+        <article class="tile wide c-noche">
+          <h3>Notas e importación</h3>
+          <p>Guarda notas e importa recetas desde vídeos de YouTube e Instagram.</p>
+        </article>
+        <article class="tile c-arena">
+          <h3>Comensales a tu medida</h3>
+          <p>Cambia el número de comensales y las cantidades se recalculan solas.</p>
+        </article>
+        <article class="tile c-claro">
+          <h3>Busca y filtra</h3>
+          <p>Encuentra recetas por tiempo, dificultad y valoración.</p>
+        </article>
+        <article class="tile c-verdoso">
+          <h3>Tus versiones</h3>
+          <p>Ajusta cada receta a tu gusto sin perder la original.</p>
+        </article>
+        <article class="tile">
+          <h3>Compártelas</h3>
+          <p>Comparte en modo lectura o deja que otros la modifiquen.</p>
+        </article>
+        <article class="tile wide c-azul" style="grid-column:1/-1">
+          <h3>Listas y semana</h3>
+          <p>Organiza tus listas, planifica la semana y genera la lista de la compra.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cocina" class="cook">
+    <div class="wrap">
+      <div>
+        <h2>Modo cocina: dale a Reproducir</h2>
+        <p>Un paso cada vez, con letra grande y las manos libres.</p>
+        <ul>
+          <li>Ingredientes del paso a la vista</li>
+          <li>Temporizador con alarma cuando acaba</li>
+          <li>Anterior y Siguiente siempre al alcance</li>
+          <li>Pensado para usarlo en el móvil, con las manos manchadas</li>
+        </ul>
+      </div>
+      <div class="phone" role="img" aria-label="Ejemplo del modo cocina: tortilla de patatas, paso 2 de 7, con temporizador de 10 minutos">
+        <p class="recipe">Tortilla de patatas</p>
+        <p>Paso 2 de 7: patatas, cebolla, sal</p>
+        <p class="step">Pela y corta las patatas en láminas finas.</p>
+        <div class="timer">00:10:00</div>
+        <div class="nav"><span>Anterior</span><span>Siguiente</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="empezar" class="cta">
+    <div class="wrap">
+      <h2>Empieza a cocinar con calma</h2>
+      <p>Abre la aplicación y guarda tu primera receta.</p>
+      <a class="btn" href="https://rec-app-speckit-v0-2.onrender.com/">Abrir ON EGIN</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">ON EGIN · cocina con calma</div>
+</footer>
+</body>
+</html>
